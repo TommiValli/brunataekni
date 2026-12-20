@@ -1,30 +1,30 @@
 ---
 layout: null
-permalink: /admin/lykilord/
+permalink: /admin/new-account/
 sitemap: false
 ---
 <!doctype html>
-<html lang="is">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Nýr aðgangur | Ritill Brunatækni</title>
+<title>New account | Brunatækni site editor</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/admin/editor.css' | relative_url }}">
 </head>
 <body>
 <form id="f" class="ed-login">
-  <h1>Nýr aðgangur</h1>
-  <p class="hint">Veldu netfang og lykilorð. Lykilorðið fer hvergi; síðan býr aðeins til kóða sem er settur í stillingar ritilsins.</p>
-  <label>Netfang<input id="e" type="email" required autocomplete="username"></label>
-  <label>Lykilorð (minnst 10 stafir)<input id="p" type="password" minlength="10" required autocomplete="new-password"></label>
-  <button class="ed-btn ed-primary" type="submit">Búa til kóða</button>
-  <label hidden id="outl">Kóði fyrir USERS<textarea id="out" rows="4" readonly></textarea></label>
-  <p class="hint" hidden id="outh">Afritaðu línuna og sendu hana þeim sem sér um vefinn. Hún inniheldur ekki lykilorðið.</p>
+  <h1>New account</h1>
+  <p class="hint">Choose an email and password. The password is never sent anywhere; this page only creates a code that goes into the editor settings.</p>
+  <label>Email<input id="e" type="email" required autocomplete="username"></label>
+  <label>Password (at least 10 characters)<input id="p" type="password" minlength="10" required autocomplete="new-password"></label>
+  <button class="ed-btn ed-primary" type="submit">Create code</button>
+  <label hidden id="outl">Code for USERS<textarea id="out" rows="4" readonly></textarea></label>
+  <p class="hint" hidden id="outh">Copy this line and send it to whoever manages the site. It does not contain your password.</p>
 </form>
 <form class="ed-login" id="g" style="margin-top:0">
   <h1 style="font-size:1.4rem">SESSION_SECRET</h1>
-  <p class="hint">Aðeins fyrir uppsetningu: býr til langa handahófskennda runu.</p>
-  <button class="ed-btn" type="submit">Búa til runu</button>
+  <p class="hint">Setup only: creates a long random string.</p>
+  <button class="ed-btn" type="submit">Generate</button>
   <textarea id="gout" rows="2" readonly hidden></textarea>
 </form>
 <script>

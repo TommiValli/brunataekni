@@ -12,11 +12,11 @@
 {%- when 'cards' -%}
 <section class="grid-section wrap">
 {% if s.heading %}<h2 data-f="heading">{{ s.heading }}</h2>{% endif %}
-<div class="grid-body">{% if s.body %}<div data-f="body" data-md>{{ s.body | markdownify }}</div>{% endif %}<dl class="ledger ledger-grid" data-list="items" data-item='{"title":"Ný fyrirsögn","text":"Texti"}'>{% for i in s.items %}<div><dt data-f="items.{{ forloop.index0 }}.title">{{ i.title }}</dt><dd data-f="items.{{ forloop.index0 }}.text">{{ i.text }}</dd></div>{% endfor %}</dl></div>
+<div class="grid-body">{% if s.body %}<div data-f="body" data-md>{{ s.body | markdownify }}</div>{% endif %}<dl class="ledger ledger-grid" data-list="items" data-item='{"title":"New heading","text":"Text"}'>{% for i in s.items %}<div><dt data-f="items.{{ forloop.index0 }}.title">{{ i.title }}</dt><dd data-f="items.{{ forloop.index0 }}.text">{{ i.text }}</dd></div>{% endfor %}</dl></div>
 </section>
 
 {%- when 'image_text' -%}
-{%- capture it_text -%}<div>{% if s.heading %}<h2 data-f="heading">{{ s.heading }}</h2>{% endif %}<div data-f="body" data-md>{{ s.body | markdownify }}</div>{% if s.items %}<dl class="ledger" data-list="items" data-item='{"title":"Ný fyrirsögn","text":"Texti"}'>{% for i in s.items %}<div><dt data-f="items.{{ forloop.index0 }}.title">{{ i.title }}</dt><dd data-f="items.{{ forloop.index0 }}.text">{{ i.text }}</dd></div>{% endfor %}</dl>{% endif %}{% if s.link_url %}<a class="more{% if s.style == 'blue' %} more-light{% endif %}" href="{{ s.link_url | relative_url }}" data-f="link_text" data-link="link_url">{{ s.link_text | default: 'Sjá nánar' }}</a>{% endif %}</div>{%- endcapture -%}
+{%- capture it_text -%}<div>{% if s.heading %}<h2 data-f="heading">{{ s.heading }}</h2>{% endif %}<div data-f="body" data-md>{{ s.body | markdownify }}</div>{% if s.items %}<dl class="ledger" data-list="items" data-item='{"title":"New heading","text":"Text"}'>{% for i in s.items %}<div><dt data-f="items.{{ forloop.index0 }}.title">{{ i.title }}</dt><dd data-f="items.{{ forloop.index0 }}.text">{{ i.text }}</dd></div>{% endfor %}</dl>{% endif %}{% if s.link_url %}<a class="more{% if s.style == 'blue' %} more-light{% endif %}" href="{{ s.link_url | relative_url }}" data-f="link_text" data-link="link_url">{{ s.link_text | default: 'Sjá nánar' }}</a>{% endif %}</div>{%- endcapture -%}
 {%- capture it_img -%}<figure>{% include img.html src=s.image alt=s.image_alt f='image' sizes='(min-width: 960px) 40vw, 100vw' %}</figure>{%- endcapture -%}
 <section class="{% if s.style == 'blue' %}housing{% endif %}">
 <div class="split wrap{% if s.image_side == 'right' %} split-rev{% endif %}">
@@ -50,7 +50,7 @@
 {%- when 'projects' -%}
 <section class="projects wrap">
   <div class="projects-head"><h2 data-f="heading">{{ s.heading }}</h2></div>
-  <ul class="project-list" data-list="items" data-item='{"name":"Nýtt verkefni","place":"Staður","image":"/assets/img/burdarvirki-salur-1600.jpg","image_alt":""}'>{% for i in s.items %}{% capture ip %}items.{{ forloop.index0 }}.image{% endcapture %}<li>{% include img.html src=i.image alt=i.image_alt f=ip sizes='(min-width: 960px) 25vw, 50vw' %}<h3 data-f="items.{{ forloop.index0 }}.name">{{ i.name }}</h3><p data-f="items.{{ forloop.index0 }}.place">{{ i.place }}</p></li>{% endfor %}</ul>
+  <ul class="project-list" data-list="items" data-item='{"name":"New project","place":"Place","image":"/assets/img/burdarvirki-salur-1600.jpg","image_alt":""}'>{% for i in s.items %}{% capture ip %}items.{{ forloop.index0 }}.image{% endcapture %}<li>{% include img.html src=i.image alt=i.image_alt f=ip sizes='(min-width: 960px) 25vw, 50vw' %}<h3 data-f="items.{{ forloop.index0 }}.name">{{ i.name }}</h3><p data-f="items.{{ forloop.index0 }}.place">{{ i.place }}</p></li>{% endfor %}</ul>
 </section>
 
 {%- when 'services' -%}
@@ -65,9 +65,9 @@
 {%- when 'quality' -%}
 <section class="docs wrap">
   <div class="docs-head"><h2 data-f="heading">{{ s.heading }}</h2>
-    <div class="pillars" data-list="pillars" data-item='{"title":"Ný fyrirsögn","text":"Texti"}'>{% for p in s.pillars %}<div><h3 data-f="pillars.{{ forloop.index0 }}.title">{{ p.title }}</h3><p data-f="pillars.{{ forloop.index0 }}.text">{{ p.text }}</p></div>{% endfor %}</div>
+    <div class="pillars" data-list="pillars" data-item='{"title":"New heading","text":"Text"}'>{% for p in s.pillars %}<div><h3 data-f="pillars.{{ forloop.index0 }}.title">{{ p.title }}</h3><p data-f="pillars.{{ forloop.index0 }}.text">{{ p.text }}</p></div>{% endfor %}</div>
   </div>
-  <dl class="ledger" data-list="items" data-item='{"title":"Ný fyrirsögn","text":"Texti"}'>{% for i in s.items %}<div><dt data-f="items.{{ forloop.index0 }}.title">{{ i.title }}</dt><dd data-f="items.{{ forloop.index0 }}.text">{{ i.text }}</dd></div>{% endfor %}</dl>
+  <dl class="ledger" data-list="items" data-item='{"title":"New heading","text":"Text"}'>{% for i in s.items %}<div><dt data-f="items.{{ forloop.index0 }}.title">{{ i.title }}</dt><dd data-f="items.{{ forloop.index0 }}.text">{{ i.text }}</dd></div>{% endfor %}</dl>
 </section>
 
 {%- when 'links' -%}

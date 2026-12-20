@@ -4,12 +4,12 @@ permalink: /admin/
 sitemap: false
 ---
 <!doctype html>
-<html lang="is">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ritill | Brunatækni</title>
+<title>Site editor | Brunatækni</title>
 <link rel="icon" href="{{ '/assets/img/brunataekni-icon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
@@ -18,25 +18,25 @@ sitemap: false
 <body>
 <form id="ed-login" class="ed-login" hidden>
   <img src="{{ '/assets/img/brunataekni-logo.svg' | relative_url }}" alt="Brunatækni" width="220">
-  <h1>Ritill vefsins</h1>
-  <label>Netfang<input id="ed-email" type="email" autocomplete="username" spellcheck="false" required></label>
-  <label>Lykilorð<input id="ed-pass" type="password" autocomplete="current-password" required></label>
-  <button class="ed-btn ed-primary" type="submit">Skrá inn</button>
+  <h1>Site editor</h1>
+  <label>Email<input id="ed-email" type="email" autocomplete="username" spellcheck="false" required></label>
+  <label>Password<input id="ed-pass" type="password" autocomplete="current-password" required></label>
+  <button class="ed-btn ed-primary" type="submit">Log in</button>
   <p id="ed-login-err" class="ed-err" role="alert"></p>
 </form>
 <div id="ed-app" class="ed-app" hidden>
   <header class="ed-top">
     <img src="{{ '/assets/img/brunataekni-icon.svg' | relative_url }}" alt="" width="30" height="28">
-    <label class="ed-pagepick"><span>Síða</span><select id="ed-page"></select></label>
-    <button id="ed-settings" class="ed-btn" type="button">Síðustillingar</button>
+    <label class="ed-pagepick"><span>Page</span><select id="ed-page"></select></label>
+    <button id="ed-settings" class="ed-btn" type="button">Page settings</button>
     <span id="ed-status" class="ed-status" role="status"></span>
-    <button id="ed-save" class="ed-btn ed-primary" type="button" disabled>Vista breytingar</button>
-    <span class="ed-user"><span id="ed-user"></span> <button id="ed-logout" class="ed-link" type="button">Skrá út</button></span>
+    <button id="ed-save" class="ed-btn ed-primary" type="button" disabled>Save changes</button>
+    <span class="ed-user"><span id="ed-user"></span> <button id="ed-logout" class="ed-link" type="button">Log out</button></span>
   </header>
   <main class="ed-main">
-    <iframe id="ed-frame" title="Síðan sem verið er að breyta"></iframe>
+    <iframe id="ed-frame" title="Page being edited"></iframe>
     <aside id="ed-panel" class="ed-panel" hidden>
-      <div class="ed-panel-head"><h2 id="ed-panel-title"></h2><button id="ed-panel-close" class="ed-link" type="button">Loka</button></div>
+      <div class="ed-panel-head"><h2 id="ed-panel-title"></h2><button id="ed-panel-close" class="ed-link" type="button">Close</button></div>
       <div id="ed-panel-body"></div>
     </aside>
   </main>

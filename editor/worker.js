@@ -1,11 +1,11 @@
-// Brunatækni – innskráning og vistun fyrir ritilinn á /admin
-// Keyrir sem Cloudflare Worker. Stillingar (Settings → Variables and Secrets):
-//   REPO            t.d. TommiValli/brunataekni
+// Brunatækni: login and saving for the site editor at /admin
+// Runs as a Cloudflare Worker. Settings (Settings → Variables and Secrets):
+//   REPO            e.g. TommiValli/brunataekni
 //   BRANCH          main
 //   ALLOWED_ORIGINS https://brunataekni.is,https://tommivalli.github.io
-//   GITHUB_TOKEN    (secret) fine-grained token: aðeins þetta repo, Contents: Read and write
-//   SESSION_SECRET  (secret) löng handahófskennd runa
-//   USERS           (secret) JSON: {"netfang":"pbkdf2$100000$salt$hash", ...} – búið til á /admin/lykilord/
+//   GITHUB_TOKEN    (secret) fine-grained token: this repo only, Contents: Read and write
+//   SESSION_SECRET  (secret) long random string
+//   USERS           (secret) JSON: {"netfang":"pbkdf2$100000$salt$hash", ...} – created at /admin/new-account/
 
 const EDITABLE = /^(index\.html|[a-z0-9-]+(\/[a-z0-9-]+)*\/index\.html|_data\/(company|process|sersvid)\.yml)$/;
 const UPLOAD = /^assets\/img\/uploads\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/;
@@ -62,27 +62,27 @@ export default {
         const { email, password } = await req.json();
         const users = JSON.parse(env.USERS || '{}');
         const e = String(email || '').trim().toLowerCase();
-        if (!(await checkPassword(users[e], String(password || '')))) return json({ error: 'Rangt netfang eða lykilorð.' }, 401);
+        if (!(await checkPassword(users[e], String(password || '')))) return json({ error: 'Wrong email or password.' }, 401);
         return json({ token: await makeToken(env, e), email: e });
       }
       const user = await readToken(env, req);
-      if (!user) return json({ error: 'Innskráning er útrunnin. Skráðu þig inn aftur.' }, 401);
+      if (!user) return json({ error: 'Your session has expired. Please log in again.' }, 401);
 
       if (url.pathname === '/file' && req.method === 'GET') {
         const path = url.searchParams.get('path') || '';
-        if (!EDITABLE.test(path)) return json({ error: 'Þessari skrá má ekki breyta.' }, 400);
+        if (!EDITABLE.test(path)) return json({ error: 'This file can’t be edited.' }, 400);
         const r = await gh(env, path);
-        if (!r.ok) return json({ error: `GitHub svaraði ${r.status}` }, 502);
+        if (!r.ok) return json({ error: `GitHub returned ${r.status}` }, 502);
         const f = await r.json();
         return json({ path, sha: f.sha, content: b64ToUtf8(f.content) });
       }
       if (url.pathname === '/file' && req.method === 'PUT') {
         const { path, content, sha } = await req.json();
-        if (!EDITABLE.test(path)) return json({ error: 'Þessari skrá má ekki breyta.' }, 400);
-        const r = await gh(env, path, { method: 'PUT', body: JSON.stringify({ message: `Ritill: ${path} (${user})`, content: utf8ToB64(content), sha, branch: env.BRANCH || 'main' }) });
+        if (!EDITABLE.test(path)) return json({ error: 'This file can’t be edited.' }, 400);
+        const r = await gh(env, path, { method: 'PUT', body: JSON.stringify({ message: `Site editor: ${path} (${user})`, content: utf8ToB64(content), sha, branch: env.BRANCH || 'main' }) });
         const out = await r.json();
-        if (r.status === 409) return json({ error: 'Einhver annar breytti þessari síðu á meðan. Hlaðið síðunni aftur.' }, 409);
-        if (!r.ok) return json({ error: out.message || `GitHub svaraði ${r.status}` }, 502);
+        if (r.status === 409) return json({ error: 'Someone else changed this page in the meantime. Reload and try again.' }, 409);
+        if (!r.ok) return json({ error: out.message || `GitHub returned ${r.status}` }, 502);
         return json({ sha: out.content.sha });
       }
       if (url.pathname === '/upload' && req.method === 'POST') {
@@ -91,16 +91,16 @@ export default {
           .replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'mynd';
         const ext = (String(name).match(/\.(jpe?g|png|webp)$/i) || ['', 'jpg'])[1].toLowerCase();
         const path = `assets/img/uploads/${safe}-${Date.now().toString(36)}.${ext}`;
-        if (!UPLOAD.test(path)) return json({ error: 'Ógilt skráarheiti.' }, 400);
-        if (data.length * 0.75 > MAX_UPLOAD) return json({ error: 'Myndin er of stór (hámark 6 MB).' }, 400);
-        const r = await gh(env, path, { method: 'PUT', body: JSON.stringify({ message: `Ritill: ný mynd ${path} (${user})`, content: data, branch: env.BRANCH || 'main' }) });
-        if (!r.ok) return json({ error: `GitHub svaraði ${r.status}` }, 502);
+        if (!UPLOAD.test(path)) return json({ error: 'Invalid file name.' }, 400);
+        if (data.length * 0.75 > MAX_UPLOAD) return json({ error: 'The image is too large (max 6 MB).' }, 400);
+        const r = await gh(env, path, { method: 'PUT', body: JSON.stringify({ message: `Site editor: new image ${path} (${user})`, content: data, branch: env.BRANCH || 'main' }) });
+        if (!r.ok) return json({ error: `GitHub returned ${r.status}` }, 502);
         return json({ path: '/' + path });
       }
       if (url.pathname === '/me') return json({ email: user });
-      return json({ error: 'Ekki fundið' }, 404);
+      return json({ error: 'Not found' }, 404);
     } catch (err) {
-      return json({ error: 'Villa: ' + err.message }, 500);
+      return json({ error: 'Error: ' + err.message }, 500);
     }
   },
 };

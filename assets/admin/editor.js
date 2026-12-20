@@ -1,13 +1,13 @@
-/* Brunatækni – ritill. Breytir texta, myndum og köflum beint á síðunni og vistar á GitHub í gegnum innskráningarþjónustuna. */
+/* Brunatækni site editor: edit text, images and sections on the page itself; saves to GitHub through the login service. */
 (function () {
   'use strict';
   const CFG = window.BT_EDITOR || {};
   (function labels() {
-    const names = { '/': 'Forsíða', '/kontakt/': 'Hafa samband' }; const group = {};
-    (CFG.nav || []).forEach((n) => { names[n.url] = n.title + (n.children ? ' (yfirsíða)' : ''); group[n.url] = n.title; (n.children || []).forEach((c) => { names[c.url] = c.title; group[c.url] = n.title; }); });
-    (CFG.pages || []).forEach((p) => { p.label = names[p.u] || p.u; p.group = group[p.u] || 'Síður'; });
-    const order = ['Síður', ...(CFG.nav || []).filter((n) => n.children).map((n) => n.title)];
-    CFG.pages.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || (a.label.includes('yfirsíða') ? -1 : b.label.includes('yfirsíða') ? 1 : a.label.localeCompare(b.label, 'is')));
+    const names = { '/': 'Home', '/kontakt/': 'Contact' }; const group = {};
+    (CFG.nav || []).forEach((n) => { names[n.url] = n.title + (n.children ? ' (overview)' : ''); group[n.url] = n.title; (n.children || []).forEach((c) => { names[c.url] = c.title; group[c.url] = n.title; }); });
+    (CFG.pages || []).forEach((p) => { p.label = names[p.u] || p.u; p.group = group[p.u] || 'Pages'; });
+    const order = ['Pages', ...(CFG.nav || []).filter((n) => n.children).map((n) => n.title)];
+    CFG.pages.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || (a.label.includes('overview') ? -1 : b.label.includes('overview') ? 1 : a.label.localeCompare(b.label, 'is')));
   })();
   const API = (CFG.api || '').replace(/\/$/, '');
   const $ = (s, r = document) => r.querySelector(s);
@@ -17,7 +17,7 @@
   async function api(path, opts = {}) {
     const r = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (state.token || ''), ...(opts.headers || {}) } });
     const data = await r.json().catch(() => ({}));
-    if (r.status === 401 && path !== '/login') { logout(); throw new Error(data.error || 'Innskráning útrunnin'); }
+    if (r.status === 401 && path !== '/login') { logout(); throw new Error(data.error || 'Session expired'); }
     if (!r.ok) throw new Error(data.error || 'Villa ' + r.status);
     return data;
   }
@@ -46,7 +46,7 @@
   }
   function status(msg, kind) { const el = $('#ed-status'); el.textContent = msg; el.dataset.kind = kind || ''; }
   function dirtyCount() { return Object.values(state.files).filter((f) => f.dirty).length; }
-  function markDirty(file) { state.files[file].dirty = true; $('#ed-save').disabled = false; status('Óvistaðar breytingar', 'warn'); }
+  function markDirty(file) { state.files[file].dirty = true; $('#ed-save').disabled = false; status('Unsaved changes', 'warn'); }
 
   // ---------- login ----------
   function logout() { sessionStorage.removeItem('bt-token'); sessionStorage.removeItem('bt-email'); state.token = null; showLogin(); }
@@ -73,11 +73,11 @@
     openPage(sel.value);
   }
   async function openPage(path) {
-    if (dirtyCount() && !confirm('Þú átt óvistaðar breytingar. Henda þeim og opna aðra síðu?')) { $('#ed-page').value = state.page.path; return; }
+    if (dirtyCount() && !confirm('You have unsaved changes. Discard them and open another page?')) { $('#ed-page').value = state.page.path; return; }
     state.files = {}; state.page = CFG.pages.find((p) => p.path === path);
     history.replaceState(null, '', '#p=' + encodeURIComponent(path));
     $('#ed-save').disabled = true; closePanel();
-    status('Sæki síðu…');
+    status('Loading page…');
     $('#ed-frame').src = state.page.url + '?ritill=' + Date.now();
   }
   async function loadFile(path) {
@@ -108,7 +108,7 @@
     bindFields(doc.body);
     doc.addEventListener('click', onDocClick, true);
     doc.addEventListener('mouseover', onHover);
-    status(dirtyCount() ? 'Óvistaðar breytingar' : 'Smelltu á texta eða mynd til að breyta', dirtyCount() ? 'warn' : '');
+    status(dirtyCount() ? 'Unsaved changes' : 'Click any text or image to edit it', dirtyCount() ? 'warn' : '');
   }
   function bindSections(doc) {
     const byFile = {};
@@ -154,7 +154,7 @@
       if (href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:') || /^https?:/.test(href) && !href.startsWith(location.origin)) return;
       const path = new URL(a.href).pathname;
       const p = CFG.pages.find((x) => new URL(x.url, location.href).pathname === path);
-      if (p && confirm(`Opna síðuna „${p.label}“ í ritlinum?`)) { $('#ed-page').value = p.path; openPage(p.path); }
+      if (p && confirm(`Open “${p.label}” in the editor?`)) { $('#ed-page').value = p.path; openPage(p.path); }
       return;
     }
     if (a) e.preventDefault();
@@ -165,31 +165,31 @@
   function closePanel() { $('#ed-panel').hidden = true; $('#ed-panel-body').innerHTML = ''; }
   function editMarkdown(el) {
     const t = target(el);
-    openPanel('Texti', `<label>Texti<textarea id="pn-md" rows="14">${esc(getP(t.obj, t.path) || '')}</textarea></label>
-      <p class="hint">Auð lína á milli málsgreina. <b>**feitletrað**</b>, „## Millifyrirsögn“ og „- punktur“ virka.</p>`);
+    openPanel('Text', `<label>Text<textarea id="pn-md" rows="14">${esc(getP(t.obj, t.path) || '')}</textarea></label>
+      <p class="hint">Leave a blank line between paragraphs. <b>**bold**</b>, “## Subheading” and “- bullet” work.</p>`);
     const ta = $('#pn-md'); ta.focus();
     ta.addEventListener('input', () => { setP(t.obj, t.path, ta.value); el.innerHTML = md(ta.value); markDirty(t.file); });
   }
   function editImage(img) {
     const t = target(img);
     const altPath = t.path === 'hero' ? 'hero_alt' : t.path.replace(/image$/, 'image_alt');
-    openPanel('Mynd', `<img class="pn-prev" src="${esc(img.currentSrc || img.src)}" alt="">
-      <button class="ed-btn" id="pn-pick" type="button">Velja nýja mynd…</button>
-      <label>Lýsing á mynd (fyrir skjálesara og Google)<input id="pn-alt" value="${esc(getP(t.obj, altPath) || '')}"></label>
-      <p class="hint">JPG, PNG eða WebP. Stórar myndir eru minnkaðar sjálfkrafa.</p>`);
+    openPanel('Image', `<img class="pn-prev" src="${esc(img.currentSrc || img.src)}" alt="">
+      <button class="ed-btn" id="pn-pick" type="button">Choose a new image…</button>
+      <label>Image description (for screen readers and Google)<input id="pn-alt" value="${esc(getP(t.obj, altPath) || '')}"></label>
+      <p class="hint">JPG, PNG or WebP. Large images are resized automatically.</p>`);
     $('#pn-alt').addEventListener('input', (e) => { setP(t.obj, altPath, e.target.value); img.alt = e.target.value; markDirty(t.file); });
     $('#pn-pick').addEventListener('click', () => {
       const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/jpeg,image/png,image/webp';
       inp.onchange = async () => {
         const file = inp.files[0]; if (!file) return;
         try {
-          status('Hleð upp mynd…');
+          status('Uploading image…');
           const { data, name } = await shrink(file);
           const r = await api('/upload', { method: 'POST', body: JSON.stringify({ name, data }) });
           setP(t.obj, t.path, r.path); markDirty(t.file);
           const url = 'data:image/jpeg;base64,' + data;
           img.removeAttribute('srcset'); img.src = url; $('.pn-prev').src = url;
-          status('Mynd hlaðin upp. Mundu að vista.', 'warn');
+          status('Image uploaded. Remember to save.', 'warn');
         } catch (err) { status(err.message, 'err'); }
       };
       inp.click();
@@ -204,18 +204,18 @@
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
         res({ data: c.toDataURL('image/jpeg', 0.84).split(',')[1], name: file.name.replace(/\.[^.]+$/, '') + '.jpg' });
       };
-      im.onerror = () => rej(new Error('Gat ekki lesið myndina.'));
+      im.onerror = () => rej(new Error('Couldn’t read that image.'));
       im.src = URL.createObjectURL(file);
     });
   }
   function editSettings() {
     const f = state.files[state.page.path]; if (!f) return;
     const d = f.data;
-    openPanel('Síðustillingar', `<label>Titill í vafra og á Google<input id="pn-title" value="${esc(d.title)}"></label>
-      <label>Lýsing á Google<textarea id="pn-desc" rows="4">${esc(d.description)}</textarea></label>
+    openPanel('Page settings', `<label>Title in the browser tab and on Google<input id="pn-title" value="${esc(d.title)}"></label>
+      <label>Description on Google<textarea id="pn-desc" rows="4">${esc(d.description)}</textarea></label>
       <p class="hint" id="pn-count"></p>
-      <label>Inngangstexti undir aðalfyrirsögn (valkvætt)<textarea id="pn-lede" rows="3">${esc(d.lede)}</textarea></label>`);
-    const count = () => ($('#pn-count').textContent = `Lýsing: ${($('#pn-desc').value || '').length} stafir (best 120–160).`);
+      <label>Intro text under the main heading (optional)<textarea id="pn-lede" rows="3">${esc(d.lede)}</textarea></label>`);
+    const count = () => ($('#pn-count').textContent = `Description: ${($('#pn-desc').value || '').length} characters (best 120–160).`);
     count();
     [['pn-title', 'title'], ['pn-desc', 'description'], ['pn-lede', 'lede']].forEach(([id, key]) => $('#' + id).addEventListener('input', (e) => {
       if (e.target.value.trim()) d[key] = e.target.value; else delete d[key];
@@ -229,11 +229,11 @@
     if (list._ctl) return; list._ctl = true;
     const doc = list.ownerDocument;
     [...list.children].forEach((c) => addX(c, list));
-    const add = doc.createElement('button'); add.type = 'button'; add.className = 'ed-list-add'; add.textContent = '+ Bæta við';
+    const add = doc.createElement('button'); add.type = 'button'; add.className = 'ed-list-add'; add.textContent = '+ Add item';
     add.addEventListener('click', (e) => {
       e.preventDefault(); e.stopPropagation();
       const t = listTarget(list); const arr = getP(t.obj, t.path) || [];
-      const tpl = list.dataset.item ? JSON.parse(list.dataset.item) : 'Nýr punktur';
+      const tpl = list.dataset.item ? JSON.parse(list.dataset.item) : 'New item';
       arr.push(tpl); setP(t.obj, t.path, arr);
       const last = list.lastElementChild; if (!last) return;
       const clone = last.cloneNode(true);
@@ -251,10 +251,10 @@
   }
   function listTarget(list) { const probe = list.querySelector('[data-f]') || list; const t = target(probe); return { ...t, path: list.dataset.list }; }
   function addX(item, list) {
-    const x = item.ownerDocument.createElement('button'); x.type = 'button'; x.className = 'ed-x'; x.title = 'Eyða'; x.textContent = '×';
+    const x = item.ownerDocument.createElement('button'); x.type = 'button'; x.className = 'ed-x'; x.title = 'Delete'; x.textContent = '×';
     x.addEventListener('click', (e) => {
       e.preventDefault(); e.stopPropagation();
-      if (!confirm('Eyða þessu atriði?')) return;
+      if (!confirm('Delete this item?')) return;
       const t = listTarget(list); const arr = getP(t.obj, t.path) || [];
       const idx = [...list.children].indexOf(item); arr.splice(idx, 1); item.remove(); reindex(list); markDirty(t.file);
     });
@@ -270,16 +270,16 @@
   // ---------- sections ----------
   let bar, hoverSec;
   const TYPES = {
-    text: { label: 'Texti', tpl: () => ({ type: 'text', heading: 'Ný fyrirsögn', body: 'Skrifaðu texta hér.' }),
+    text: { label: 'Text', tpl: () => ({ type: 'text', heading: 'New heading', body: 'Write your text here.' }),
       html: (s) => `<section class="prose wrap"><div class="prose-side"><h2 data-f="heading">${esc(s.heading)}</h2></div><div class="prose-body"><div data-f="body" data-md>${md(s.body)}</div></div></section>` },
-    cards: { label: 'Listi í dálkum', tpl: () => ({ type: 'cards', heading: 'Ný fyrirsögn', items: [{ title: 'Atriði', text: 'Texti' }, { title: 'Atriði', text: 'Texti' }, { title: 'Atriði', text: 'Texti' }] }),
-      html: (s) => `<section class="grid-section wrap"><h2 data-f="heading">${esc(s.heading)}</h2><div class="grid-body"><dl class="ledger ledger-grid" data-list="items" data-item='{"title":"Ný fyrirsögn","text":"Texti"}'>${s.items.map((i, k) => `<div><dt data-f="items.${k}.title">${esc(i.title)}</dt><dd data-f="items.${k}.text">${esc(i.text)}</dd></div>`).join('')}</dl></div></section>` },
-    image_text: { label: 'Mynd og texti', tpl: () => ({ type: 'image_text', heading: 'Ný fyrirsögn', body: 'Skrifaðu texta hér.', image: '/assets/img/burdarvirki-salur-1600.jpg', image_alt: '', image_side: 'right' }),
+    cards: { label: 'List in columns', tpl: () => ({ type: 'cards', heading: 'New heading', items: [{ title: 'Item', text: 'Text' }, { title: 'Item', text: 'Text' }, { title: 'Item', text: 'Text' }] }),
+      html: (s) => `<section class="grid-section wrap"><h2 data-f="heading">${esc(s.heading)}</h2><div class="grid-body"><dl class="ledger ledger-grid" data-list="items" data-item='{"title":"New heading","text":"Text"}'>${s.items.map((i, k) => `<div><dt data-f="items.${k}.title">${esc(i.title)}</dt><dd data-f="items.${k}.text">${esc(i.text)}</dd></div>`).join('')}</dl></div></section>` },
+    image_text: { label: 'Image and text', tpl: () => ({ type: 'image_text', heading: 'New heading', body: 'Write your text here.', image: '/assets/img/burdarvirki-salur-1600.jpg', image_alt: '', image_side: 'right' }),
       html: (s) => `<section><div class="split wrap split-rev"><div><h2 data-f="heading">${esc(s.heading)}</h2><div data-f="body" data-md>${md(s.body)}</div></div><figure><img data-f="image" data-img src="${CFG.base}${s.image}" alt=""></figure></div></section>` },
-    photo: { label: 'Mynd í fullri breidd', tpl: () => ({ type: 'photo', image: '/assets/img/burdarvirki-salur-wide.jpg', image_alt: '' }),
+    photo: { label: 'Full-width image', tpl: () => ({ type: 'photo', image: '/assets/img/burdarvirki-salur-wide.jpg', image_alt: '' }),
       html: (s) => `<figure class="band"><img data-f="image" data-img src="${CFG.base}${s.image}" alt=""></figure>` },
-    process: { label: 'Ferlið (4 skref)', tpl: () => ({ type: 'process' }), html: () => `<section class="wrap ed-ph">Ferlið (4 skref) birtist hér eftir vistun.</section>` },
-    contact: { label: 'Snertiform', tpl: () => ({ type: 'contact' }), html: () => `<section class="wrap ed-ph">Snertiform birtist hér eftir vistun.</section>` },
+    process: { label: 'Process (4 steps)', tpl: () => ({ type: 'process' }), html: () => `<section class="wrap ed-ph">The process steps appear here after saving.</section>` },
+    contact: { label: 'Contact form', tpl: () => ({ type: 'contact' }), html: () => `<section class="wrap ed-ph">The contact form appears here after saving.</section>` },
   };
   function onHover(e) {
     const w = e.target.closest && e.target.closest('[data-sec]');
@@ -295,14 +295,14 @@
     const doc = w.ownerDocument;
     if (!bar || bar.ownerDocument !== doc) {
       bar = doc.createElement('div'); bar.className = 'ed-bar';
-      bar.innerHTML = `<span class="ed-bar-label"></span><button data-a="up" title="Færa upp">↑</button><button data-a="down" title="Færa niður">↓</button><button data-a="dup">Afrita</button><button data-a="del">Eyða</button><button data-a="add">+ Nýr kafli</button>`;
+      bar.innerHTML = `<span class="ed-bar-label"></span><button data-a="up" title="Move up">↑</button><button data-a="down" title="Move down">↓</button><button data-a="dup">Duplicate</button><button data-a="del">Delete</button><button data-a="add">+ Add section</button>`;
       bar.addEventListener('click', onBar, true);
       doc.body.appendChild(bar);
     }
     const r = secRect(w); if (!r) return;
     bar._sec = w;
-    const labels = { text: 'Texti', cards: 'Listi', image_text: 'Mynd og texti', photo: 'Mynd', process: 'Ferlið', contact: 'Snertiform', intro_form: 'Inngangur', projects: 'Verkefni', services: 'Þjónusta', quality: 'Gæði', links: 'Tenglar', closing: 'Lokahvatning', sersvid_shared: 'Sameiginlegt (Sérsvið)', services_links: 'Þjónustuhnappar', people: 'Sérfræðingar' };
-    bar.querySelector('.ed-bar-label').textContent = (labels[w.dataset.type] || w.dataset.type) + (w.dataset.file.startsWith('_data/') ? ' · sameiginlegt' : '');
+    const labels = { text: 'Text', cards: 'List', image_text: 'Image and text', photo: 'Image', process: 'Process', contact: 'Contact form', intro_form: 'Intro and form', projects: 'Projects', services: 'Services', quality: 'Quality', links: 'Links', closing: 'Closing', sersvid_shared: 'Shared (industries)', services_links: 'Service buttons', people: 'Specialists' };
+    bar.querySelector('.ed-bar-label').textContent = (labels[w.dataset.type] || w.dataset.type) + (w.dataset.file.startsWith('_data/') ? ' · shared on several pages' : '');
     bar.style.top = (r.top + doc.defaultView.scrollY + 8) + 'px';
     bar.style.display = 'flex';
   }
@@ -319,7 +319,7 @@
       if (a === 'up') w.parentNode.insertBefore(w, list[j]); else w.parentNode.insertBefore(list[j], w);
       w.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } else if (a === 'del') {
-      if (!confirm('Eyða þessum kafla af síðunni?')) return;
+      if (!confirm('Delete this section from the page?')) return;
       arr.splice(i, 1); w.remove(); bar.style.display = 'none';
     } else if (a === 'dup') {
       const copy = JSON.parse(JSON.stringify(w._obj)); arr.splice(i + 1, 0, copy);
@@ -352,13 +352,13 @@
   async function save() {
     const dirty = Object.values(state.files).filter((f) => f.dirty);
     if (!dirty.length) return;
-    $('#ed-save').disabled = true; status('Vista…');
+    $('#ed-save').disabled = true; status('Saving…');
     try {
       for (const f of dirty) {
         const r = await api('/file', { method: 'PUT', body: JSON.stringify({ path: f.path, content: serialize(f), sha: f.sha }) });
         f.sha = r.sha; f.dirty = false;
       }
-      status('Vistað. Vefurinn uppfærist eftir u.þ.b. eina mínútu.', 'ok');
+      status('Saved. The site updates in about a minute.', 'ok');
     } catch (err) { status(err.message, 'err'); $('#ed-save').disabled = false; }
   }
 
@@ -392,13 +392,13 @@
     $('#ed-login').addEventListener('submit', login);
     $('#ed-page').addEventListener('change', (e) => openPage(e.target.value));
     $('#ed-save').addEventListener('click', save);
-    $('#ed-logout').addEventListener('click', () => { if (!dirtyCount() || confirm('Óvistaðar breytingar tapast. Skrá út?')) logout(); });
+    $('#ed-logout').addEventListener('click', () => { if (!dirtyCount() || confirm('Unsaved changes will be lost. Log out?')) logout(); });
     $('#ed-settings').addEventListener('click', editSettings);
     $('#ed-panel-close').addEventListener('click', closePanel);
     $('#ed-frame').addEventListener('load', onFrameLoad);
     window.addEventListener('beforeunload', (e) => { if (dirtyCount()) { e.preventDefault(); e.returnValue = ''; } });
     window.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
-    if (!API) { showLogin('Ritillinn er ekki tengdur innskráningarþjónustu ennþá.'); return; }
+    if (!API) { showLogin('The editor isn’t connected to its login service yet.'); return; }
     if (state.token) start(); else showLogin();
   });
 })();
