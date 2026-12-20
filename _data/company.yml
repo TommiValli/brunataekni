@@ -1,0 +1,16 @@
+name: Brunatækni
+phone: "763-4545"
+phone_href: "tel:7634545"
+email: srp@brunataekni.is
+email_general: bt@brunataekni.is
+people:
+  - name: Sigurður Rúnar Pálsson
+    role: Forstjóri
+    phone: "763 45 45"
+    phone_href: "tel:7634545"
+    email: srp@brunataekni.is
+  - name: Páll Kristinn Pálsson
+    role: Verkstjóri
+    phone: "764 45 45"
+    phone_href: "tel:7644545"
+    email: pall@brunataekni.is

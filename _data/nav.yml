@@ -1,0 +1,24 @@
+- title: Þjónusta
+  url: /thjonusta/
+  children:
+    - { title: Brunaþéttingar, url: /thjonusta/brunathettingar/ }
+    - { title: Brunaklæðning á burðarvirkjum, url: /thjonusta/brunathettingar-a-burdavirkjum/ }
+    - { title: Einangrun, url: /thjonusta/einangrun/ }
+- title: Passíf eldvörn
+  url: /passif-eldvorn/
+  children:
+    - { title: Árlegt eftirlit á passívri eldvörn, url: /passif-eldvorn/arlegt-eftirlit-a-passivri-eldvorn/ }
+    - { title: Eldar á Íslandi, url: /passif-eldvorn/eldar-a-islandi/ }
+    - { title: Kröfur um eldvörn, url: /passif-eldvorn/krofur-um-eldvorn/ }
+- title: Sérsvið
+  url: /sersvid/
+  children:
+    - { title: Byggingariðnaður, url: /sersvid/byggingaridnadur/ }
+    - { title: Heilbrigðisstofnanir, url: /sersvid/heilbrigdisstofnanir/ }
+    - { title: Hótel, url: /sersvid/hotel/ }
+    - { title: Íbúðarfélög, url: /sersvid/ibudarfelog/ }
+    - { title: Opinberar stofnanir, url: /sersvid/opinberar-stofnanir/ }
+    - { title: Lyfjaiðnaður, url: /sersvid/lyfjaidnadur/ }
+    - { title: Iðnaðarhúsnæði, url: /sersvid/idnadarhusnaedi/ }
+- title: Um okkur
+  url: /um-okkur/

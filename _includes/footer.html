@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <img src="{{ '/assets/img/brunataekni-logo.svg' | relative_url }}" alt="Brunatækni" width="200" height="39">
+      <p>Brunatækni er nýtt fyrirtæki á Íslandi, rekið af bræðrunum Sigurði R. Pálssyni og Páli K. Pálssyni, sem hafa yfir 16 ára reynslu frá Danmörku í brunaþéttingum og brunavörnum.</p>
+    </div>
+    {% for item in site.data.nav %}{% if item.children %}
+    <div>
+      <h2 class="footer-h"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+      <ul>{% for c in item.children %}<li><a href="{{ c.url | relative_url }}">{{ c.title }}</a></li>{% endfor %}</ul>
+    </div>
+    {% endif %}{% endfor %}
+    <div>
+      <h2 class="footer-h"><a href="{{ '/kontakt/' | relative_url }}">Hafa samband</a></h2>
+      <ul>
+        <li><a href="{{ site.data.company.phone_href }}">{{ site.data.company.phone }} (Sigurður)</a></li>
+        <li><a href="mailto:{{ site.data.company.email }}">{{ site.data.company.email }}</a></li>
+        <li><a href="mailto:{{ site.data.company.email_general }}">{{ site.data.company.email_general }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">© {{ site.time | date: '%Y' }} Brunatækni. Allur réttur áskilinn.</div>
+</footer>

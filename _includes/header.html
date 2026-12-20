@@ -1,0 +1,23 @@
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Brunatækni – forsíða">
+      <img src="{{ '/assets/img/brunataekni-logo.svg' | relative_url }}" alt="Brunatækni" width="180" height="35">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="valmynd">Valmynd</button>
+    <nav id="valmynd" class="nav" aria-label="Aðalvalmynd">
+      <ul>
+        {% for item in site.data.nav %}
+        <li class="{% if item.children %}has-sub{% endif %}{% if page.url contains item.url %} is-current{% endif %}">
+          <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% if item.children %}
+          <ul class="sub">
+            {% for c in item.children %}<li><a href="{{ c.url | relative_url }}">{{ c.title }}</a></li>{% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      <a class="btn btn-red nav-cta" href="{{ site.data.company.phone_href }}">Hringdu {{ site.data.company.phone }}</a>
+    </nav>
+  </div>
+</header>

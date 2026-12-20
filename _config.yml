@@ -1,0 +1,26 @@
+# Brunatækni – brunataekni.is
+title: Brunatækni
+description: Vottaðar brunaþéttingar, brunaklæðning og einangrun á burðarvirkjum. 16 ára reynsla. Fagleg þjónusta fyrir verktaka og ráðgjafa um allt land.
+lang: is_IS
+url: "https://brunataekni.is"
+# Á meðan vefurinn er á TommiValli.github.io/brunataekni: baseurl "/brunataekni".
+# Þegar brunataekni.is er tengt GitHub Pages: setja baseurl "" og preview: false.
+baseurl: "/brunataekni"
+preview: true
+
+# Netfang/þjónusta fyrir snertiform (GitHub Pages getur ekki sent póst sjálft).
+form_endpoint: ""
+
+logo: /assets/img/brunataekni-icon.svg
+social:
+  name: Brunatækni
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github]
