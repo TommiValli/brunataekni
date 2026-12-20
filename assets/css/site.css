@@ -77,7 +77,7 @@ a{text-underline-offset:.18em}
 .hero h1{color:#fff;max-width:11ch}
 .hero .lede{color:rgba(255,255,255,.82);font-size:1.15rem;max-width:46ch;margin-bottom:1.8em}
 .hero-photo{margin:0;position:relative}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%}
 /* The CE label: the one memorable thing */
 .tag{position:absolute;right:max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));bottom:clamp(-60px,-4vw,-36px);width:min(340px,80vw);background:var(--blue);color:#fff;border-radius:6px;padding:18px 20px 16px;box-shadow:0 2px 4px rgba(0,0,0,.18),0 16px 32px -8px rgba(0,0,0,.35);z-index:3;animation:tag-in .7s cubic-bezier(.16,1,.3,1) .25s both}
 @keyframes tag-in{from{transform:translateY(14px) rotate(-1.5deg)}to{transform:none}}
