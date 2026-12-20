@@ -242,3 +242,32 @@ summary{font-weight:650;color:var(--ink);cursor:pointer}
   .prose.has-ledger .ledger div{grid-template-columns:1fr}
 }
 .prose-body p,.prose-body li{max-width:64ch}
+
+/* ---------- Readability ---------- */
+.prose-side h2{margin:0}
+.fig{margin:28px 0 0;padding-top:16px;border-top:2px solid var(--red);max-width:22ch}
+.fig strong{display:block;font-variation-settings:"wdth" 72;font-weight:780;font-size:clamp(2.2rem,3.6vw,3.2rem);line-height:1;color:var(--blue);font-variant-numeric:tabular-nums;margin-bottom:.25em}
+.fig span{display:block;font-size:.95rem;color:var(--text)}
+.readmore{border:0;padding:0;margin-top:.4em}
+.readmore summary{list-style:none;display:inline-flex;align-items:center;gap:.5em;font-weight:650;color:var(--blue);cursor:pointer;padding:.3em 0;border-bottom:2px solid currentColor}
+.readmore summary::-webkit-details-marker{display:none}
+.readmore summary::after{content:"";width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease}
+.readmore[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.readmore summary:hover{color:var(--red)}
+.readmore .rm-close,.readmore[open] .rm-open{display:none}
+.readmore[open] .rm-close{display:inline}
+.readmore[open] summary{margin-bottom:1em}
+.readmore>*:not(summary){animation:rm-in .22s ease-out}
+@keyframes rm-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.readmore>*:not(summary){animation:none}}
+.grid-section{padding-block:clamp(48px,6vw,88px);border-bottom:1px solid var(--line)}
+.grid-section>h2{margin-bottom:28px}
+.grid-body>p{max-width:64ch}
+.ledger-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);border-top:0}
+.ledger-grid div{display:block;padding:22px 0;border-top:2px solid var(--ink);border-bottom:0}
+.ledger-grid dt{margin-bottom:.45em}
+.ledger-grid dd{font-size:1rem}
+.band{margin:0}
+.band img{width:100%;height:clamp(220px,32vw,460px);object-fit:cover}
+@media (max-width:1080px){.ledger-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ledger-grid{grid-template-columns:1fr}}
