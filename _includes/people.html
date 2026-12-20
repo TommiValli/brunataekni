@@ -1,0 +1,3 @@
+<section class="people wrap"><h2>Starfsfólk</h2><ul class="people-list">
+{% for p in site.data.company.people %}<li><h3>{{ p.name }}</h3><p>{{ p.role }}</p><p><a href="{{ p.phone_href }}">{{ p.phone }}</a><br><a href="mailto:{{ p.email }}">{{ p.email }}</a></p></li>{% endfor %}
+</ul></section>
