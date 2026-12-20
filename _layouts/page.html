@@ -4,27 +4,27 @@ layout: default
 {% if page.home %}
 <section class="hero">
   <div class="hero-text">
-    <h1>{{ page.heading }}</h1>
-    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+    <h1 data-abs="heading">{{ page.heading }}</h1>
+    {% if page.lede %}<p class="lede" data-abs="lede">{{ page.lede }}</p>{% endif %}
     <div class="actions">
       <a class="btn btn-red" href="#samband">Hafa samband</a>
       <a class="btn btn-line" href="{{ site.data.company.phone_href }}">Hringdu {{ site.data.company.phone }}</a>
     </div>
   </div>
-  {% if page.hero %}<figure class="hero-photo">{% include img.html src=page.hero alt=page.hero_alt eager=true %}</figure>{% endif %}
+  {% if page.hero %}<figure class="hero-photo">{% include img.html src=page.hero alt=page.hero_alt eager=true f='hero' %}</figure>{% endif %}
 </section>
 {% else %}
 <section class="page-hero">
   <div class="page-hero-text">
     {% if page.parent_title %}<a class="crumb" href="{{ page.parent_url | relative_url }}">{{ page.parent_title }}</a>{% endif %}
-    <h1>{{ page.heading }}</h1>
-    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+    <h1 data-abs="heading">{{ page.heading }}</h1>
+    {% if page.lede %}<p class="lede" data-abs="lede">{{ page.lede }}</p>{% endif %}
     <div class="actions">
       <a class="btn btn-red" href="#samband">Hafa samband</a>
       <a class="btn btn-line" href="{{ site.data.company.phone_href }}">Hringdu {{ site.data.company.phone }}</a>
     </div>
   </div>
-  {% if page.hero %}<figure class="hero-photo">{% include img.html src=page.hero alt=page.hero_alt eager=true %}</figure>{% endif %}
+  {% if page.hero %}<figure class="hero-photo">{% include img.html src=page.hero alt=page.hero_alt eager=true f='hero' %}</figure>{% endif %}
 </section>
 {% endif %}
-{% include sections.html sections=page.sections %}
+<div class="page-sections" data-file="{{ page.path }}">{% include sections.html sections=page.sections %}</div>

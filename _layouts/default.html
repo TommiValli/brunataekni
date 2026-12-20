@@ -25,7 +25,7 @@
 <body>
   <a class="skip" href="#efni">Fara beint í efni</a>
   {% include header.html %}
-  <main id="efni">
+  <main id="efni" data-file="{{ page.path }}">
     {{ content }}
   </main>
   {% include footer.html %}

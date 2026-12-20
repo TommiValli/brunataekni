@@ -22,4 +22,7 @@ defaults:
   - scope: { path: "" }
     values: { layout: page }
 
-exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github, editor]
+
+# Ritill á /admin – slóð innskráningarþjónustunnar (Cloudflare Worker)
+editor_api: ""

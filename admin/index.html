@@ -1,28 +1,57 @@
 ---
-layout: default
-title: "Ritill | Brunatækni"
-description: "Innskráning í ritil vefsins."
+layout: null
 permalink: /admin/
 sitemap: false
-noindex: true
 ---
-<section class="page-hero">
-  <div class="page-hero-text">
-    <h1>Ritill vefsins</h1>
-    <p class="lede">Hér breytir þú texta, myndum og köflum á brunataekni.is. Þú skráir þig inn með netfanginu þínu og færð innskráningartengil sendan.</p>
-    <div class="actions">
-      <a class="btn btn-red" href="https://app.pagescms.org/">Opna ritilinn</a>
-    </div>
-  </div>
-  <figure class="hero-photo">{% include img.html src="/assets/img/starfsmadur-uppsetning-1600.jpg" alt="Starfsmaður að setja upp einangrun" eager=true %}</figure>
-</section>
-<section class="prose wrap">
-  <div class="prose-side"><h2>Svona virkar þetta</h2></div>
-  <div class="prose-body">
-    <ol class="admin-steps">
-      <li>Smelltu á „Opna ritilinn“ og skráðu þig inn með netfanginu sem fékk boð.</li>
-      <li>Veldu síðu í valmyndinni og breyttu texta eða myndum.</li>
-      <li>Smelltu á „Save“. Breytingin birtist á vefnum eftir um eina mínútu.</li>
-    </ol>
-  </div>
-</section>
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ritill | Brunatækni</title>
+<link rel="icon" href="{{ '/assets/img/brunataekni-icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/admin/editor.css' | relative_url }}">
+</head>
+<body>
+<form id="ed-login" class="ed-login" hidden>
+  <img src="{{ '/assets/img/brunataekni-logo.svg' | relative_url }}" alt="Brunatækni" width="220">
+  <h1>Ritill vefsins</h1>
+  <label>Netfang<input id="ed-email" type="email" autocomplete="username" spellcheck="false" required></label>
+  <label>Lykilorð<input id="ed-pass" type="password" autocomplete="current-password" required></label>
+  <button class="ed-btn ed-primary" type="submit">Skrá inn</button>
+  <p id="ed-login-err" class="ed-err" role="alert"></p>
+</form>
+<div id="ed-app" class="ed-app" hidden>
+  <header class="ed-top">
+    <img src="{{ '/assets/img/brunataekni-icon.svg' | relative_url }}" alt="" width="30" height="28">
+    <label class="ed-pagepick"><span>Síða</span><select id="ed-page"></select></label>
+    <button id="ed-settings" class="ed-btn" type="button">Síðustillingar</button>
+    <span id="ed-status" class="ed-status" role="status"></span>
+    <button id="ed-save" class="ed-btn ed-primary" type="button" disabled>Vista breytingar</button>
+    <span class="ed-user"><span id="ed-user"></span> <button id="ed-logout" class="ed-link" type="button">Skrá út</button></span>
+  </header>
+  <main class="ed-main">
+    <iframe id="ed-frame" title="Síðan sem verið er að breyta"></iframe>
+    <aside id="ed-panel" class="ed-panel" hidden>
+      <div class="ed-panel-head"><h2 id="ed-panel-title"></h2><button id="ed-panel-close" class="ed-link" type="button">Loka</button></div>
+      <div id="ed-panel-body"></div>
+    </aside>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script>
+window.BT_EDITOR = {
+  api: {{ site.editor_api | jsonify }},
+  base: {{ site.baseurl | jsonify }},
+  nav: {{ site.data.nav | jsonify }},
+  pages: [
+    {% assign ps = site.pages | where_exp: "p", "p.sections" | sort: "url" %}{% for p in ps %}{ "path": {{ p.path | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "u": {{ p.url | jsonify }} }{% unless forloop.last %},
+    {% endunless %}{% endfor %}
+  ]};
+</script>
+<script src="{{ '/assets/admin/editor.js' | relative_url }}"></script>
+</body>
+</html>

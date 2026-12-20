@@ -274,3 +274,4 @@ summary{font-weight:650;color:var(--ink);cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .page-hero .lede{color:rgba(255,255,255,.82);font-size:1.1rem;max-width:52ch;margin:-.3em 0 1.6em}
 .admin-steps{padding-left:1.2em;display:grid;gap:.6em}
+.sec{display:contents}

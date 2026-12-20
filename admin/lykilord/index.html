@@ -1,0 +1,44 @@
+---
+layout: null
+permalink: /admin/lykilord/
+sitemap: false
+---
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Nýr aðgangur | Ritill Brunatækni</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/admin/editor.css' | relative_url }}">
+</head>
+<body>
+<form id="f" class="ed-login">
+  <h1>Nýr aðgangur</h1>
+  <p class="hint">Veldu netfang og lykilorð. Lykilorðið fer hvergi; síðan býr aðeins til kóða sem er settur í stillingar ritilsins.</p>
+  <label>Netfang<input id="e" type="email" required autocomplete="username"></label>
+  <label>Lykilorð (minnst 10 stafir)<input id="p" type="password" minlength="10" required autocomplete="new-password"></label>
+  <button class="ed-btn ed-primary" type="submit">Búa til kóða</button>
+  <label hidden id="outl">Kóði fyrir USERS<textarea id="out" rows="4" readonly></textarea></label>
+  <p class="hint" hidden id="outh">Afritaðu línuna og sendu hana þeim sem sér um vefinn. Hún inniheldur ekki lykilorðið.</p>
+</form>
+<form class="ed-login" id="g" style="margin-top:0">
+  <h1 style="font-size:1.4rem">SESSION_SECRET</h1>
+  <p class="hint">Aðeins fyrir uppsetningu: býr til langa handahófskennda runu.</p>
+  <button class="ed-btn" type="submit">Búa til runu</button>
+  <textarea id="gout" rows="2" readonly hidden></textarea>
+</form>
+<script>
+document.getElementById('g').addEventListener('submit', (ev) => { ev.preventDefault(); const o = document.getElementById('gout'); o.value = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join(''); o.hidden = false; });
+document.getElementById('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const email = document.getElementById('e').value.trim().toLowerCase(), pw = document.getElementById('p').value;
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, key, 256);
+  const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+  document.getElementById('out').value = JSON.stringify(email) + ': ' + JSON.stringify('pbkdf2$100000$' + b64(salt) + '$' + b64(bits));
+  document.getElementById('outl').hidden = false; document.getElementById('outh').hidden = false;
+});
+</script>
+</body>
+</html>

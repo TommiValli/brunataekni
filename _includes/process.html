@@ -1,8 +1,8 @@
 <section class="process">
   <div class="wrap">
-    <h2>{{ include.heading | default: "Hvernig virkar ferlið" }}</h2>
+    <h2 data-f="heading">{{ include.heading | default: "Hvernig virkar ferlið" }}</h2>
     <ol class="steps">
-      {% for st in site.data.process.steps %}<li><span class="step-no">Skref {{ forloop.index }}</span><h3>{{ st.title }}</h3><p>{{ st.text }}</p></li>{% endfor %}
+      {% for st in site.data.process.steps %}<li><span class="step-no">Skref {{ forloop.index }}</span><h3 data-file="_data/process.yml" data-abs="steps.{{ forloop.index0 }}.title">{{ st.title }}</h3><p data-file="_data/process.yml" data-abs="steps.{{ forloop.index0 }}.text">{{ st.text }}</p></li>{% endfor %}
     </ol>
   </div>
 </section>
