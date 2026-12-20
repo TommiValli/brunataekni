@@ -1,7 +1,7 @@
 <form class="form" action="{{ site.form_endpoint | default: '#' }}" method="post">
   <input type="hidden" name="subject" value="Fyrirspurn af brunataekni.is">
   <div class="field full"><label for="f-nafn">Nafn</label><input id="f-nafn" name="Nafn" type="text" autocomplete="name" required></div>
-  <div class="field"><label for="f-netfang">Netfang</label><input id="f-netfang" name="Netfang" type="email" autocomplete="email" required></div>
+  <div class="field"><label for="f-netfang">Netfang</label><input id="f-netfang" name="Netfang" type="email" autocomplete="email" spellcheck="false" required></div>
   <div class="field"><label for="f-simi">Símanúmer</label><input id="f-simi" name="Símanúmer" type="tel" autocomplete="tel" required></div>
   <div class="field"><label for="f-heimili">Heimilisfang</label><input id="f-heimili" name="Heimilisfang" type="text" autocomplete="street-address" required></div>
   <div class="field"><label for="f-postnr">Póstnúmer</label><input id="f-postnr" name="Póstnúmer" type="text" inputmode="numeric" autocomplete="postal-code" required></div>
