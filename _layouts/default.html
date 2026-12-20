@@ -4,7 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if site.preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
-  {% seo %}
+  {% assign t = page.title | default: site.title %}{% assign d = page.description | default: site.description %}{% assign canon = site.url | append: page.url %}
+  <title>{{ t }}</title>
+  <meta name="description" content="{{ d | escape }}">
+  <link rel="canonical" href="{{ canon }}">
+  <meta property="og:locale" content="is_IS">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brunatækni">
+  <meta property="og:title" content="{{ t | escape }}">
+  <meta property="og:description" content="{{ d | escape }}">
+  <meta property="og:url" content="{{ canon }}">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="{{ '/assets/img/brunataekni-icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

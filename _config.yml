@@ -16,7 +16,6 @@ social:
   name: Brunatækni
 
 plugins:
-  - jekyll-seo-tag
   - jekyll-sitemap
 
 defaults:
