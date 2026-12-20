@@ -1,0 +1,24 @@
+# Sameiginlegir kaflar á öllum sjö Sérsvið-síðum
+sections:
+  - type: text
+    heading: Viðhald og reglulegt eftirlit
+    body: "Breytingar á pípum, raflögnum eða loftræstingu geta rofið brunahólfun. Við bjóðum árlegt eftirlit þar sem allar brunaþéttingar eru skoðaðar og skráðar í stafrænt kerfi. Við tryggjum að:"
+    items:
+      - ný gegnumbrot séu rétt lokuð og einangruð
+      - brunahólfun haldist í samræmi við upphaflega hönnun
+      - skjöl séu uppfærð svo vátryggingavernd haldist
+  - type: cards
+    heading: Af hverju að velja Brunatækni
+    items:
+      - title: 16+ ára reynsla
+        text: Af brunavörnum og eldþéttingu undir ströngum kröfum Evrópusambandsins.
+      - title: Vottaðar lausnir
+        text: Efni og aðferðir prófuð samkvæmt EN 1366 og EN 13501.
+      - title: Skjalfesting og rekjanleiki
+        text: Ljósmyndir, efnislisti og vottorð fyrir úttektir og vátryggingar.
+      - title: Sérsniðnar lausnir
+        text: Við greinum burðarvirki, loftræstingu og lagnir áður en verk hefst.
+      - title: Þjónusta allan sólarhringinn
+        text: Ráðgjöf, eftirlit og viðhald þegar þörf krefur.
+      - title: Vottaðir sérfræðingar
+        text: Starfsfólk þjálfað í eldvörnum og brunatækni.

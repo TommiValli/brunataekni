@@ -1,19 +1,30 @@
 ---
 layout: default
 ---
-<section class="page-hero">
-  <div class="page-hero-text">
-    {% if page.parent_title %}<a class="crumb" href="{{ page.parent_url | relative_url }}">{{ page.parent_title }}</a>{% endif %}
+{% if page.home %}
+<section class="hero">
+  <div class="hero-text">
     <h1>{{ page.heading }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
     <div class="actions">
       <a class="btn btn-red" href="#samband">Hafa samband</a>
       <a class="btn btn-line" href="{{ site.data.company.phone_href }}">Hringdu {{ site.data.company.phone }}</a>
     </div>
   </div>
-  {% if page.hero %}
-  <figure class="hero-photo">
-    <img src="{{ page.hero | prepend: '/assets/img/' | append: '-1600.jpg' | relative_url }}" srcset="{{ page.hero | prepend: '/assets/img/' | append: '-800.jpg' | relative_url }} 800w, {{ page.hero | prepend: '/assets/img/' | append: '-1600.jpg' | relative_url }} 1600w" sizes="(min-width: 960px) 50vw, 100vw" alt="{{ page.hero_alt }}" fetchpriority="high">
-  </figure>
-  {% endif %}
+  {% if page.hero %}<figure class="hero-photo">{% include img.html src=page.hero alt=page.hero_alt eager=true %}</figure>{% endif %}
 </section>
-{{ content }}
+{% else %}
+<section class="page-hero">
+  <div class="page-hero-text">
+    {% if page.parent_title %}<a class="crumb" href="{{ page.parent_url | relative_url }}">{{ page.parent_title }}</a>{% endif %}
+    <h1>{{ page.heading }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+    <div class="actions">
+      <a class="btn btn-red" href="#samband">Hafa samband</a>
+      <a class="btn btn-line" href="{{ site.data.company.phone_href }}">Hringdu {{ site.data.company.phone }}</a>
+    </div>
+  </div>
+  {% if page.hero %}<figure class="hero-photo">{% include img.html src=page.hero alt=page.hero_alt eager=true %}</figure>{% endif %}
+</section>
+{% endif %}
+{% include sections.html sections=page.sections %}
