@@ -1,0 +1,23 @@
+---
+layout: page
+title: "Um Brunatækni – 16 ára Reynsla í Brunavörnum"
+description: "Brunatækni er rekið af bræðrunum Sigurði og Páli Pálssyni með 16 ára reynslu af brunavörnum frá Danmörku. Vottuð fagmennska, traust og gæði."
+heading: "Um Brunatækni – Sérfræðingar í Brunavörnum"
+permalink: /um-okkur/
+hero: starfsmadur-uppsetning
+hero_alt: "Starfsmaður Brunatækni að setja upp einangrun"
+---
+<section class="prose wrap has-ledger">
+<h2>Um Brunatækni</h2>
+<div class="prose-body"><p>Við höfum yfir sextán ára reynslu af brunavörnum og brunaþéttingu frá Danmörku, þar sem við höfum starfað undir ströngustu kröfum Evrópusambandsins um gæði og öryggi. Reynslan þaðan hefur mótað vinnubrögð okkar og kennt okkur að árangursrík brunavörn snýst ekki aðeins um efni og tæknilausnir, heldur líka um skipulag, nákvæmni og ábyrgð í hverju skrefi.</p>
+<p>Við vinnum með vottaðar aðferðir og efni samkvæmt evrópskum stöðlum og leggjum áherslu á að öll vinna sé skjalfest og samþykkt af viðeigandi aðilum. Þannig tryggjum við að brunavarnir haldist virkar, rekjanlegar og í fullu samræmi við kröfur byggingarreglugerða og vátryggingafélaga.</p>
+<p>Við höfum tekið þátt í fjölmörgum stórum og tæknilega flóknum verkefnum á Norðurlöndum í gegnum samstarfsfyrirtækið okkar, Brandtek , sem hefur unnið fyrir leiðandi verktaka og eigendur fasteigna á svæðinu. Nú nýtum við þessa reynslu til að efla öryggi bygginga á Íslandi og bjóða þjónustu sem stenst hæstu alþjóðlegu gæðakröfur.</p>
+<p>Markmið Brunatækni er að vera áreiðanlegur samstarfsaðili þegar kemur að öryggi bygginga. Við tökum ábyrgð á vinnunni sem við framkvæmum og leggjum áherslu á að hvert verkefni endurspegli fagmennsku, gæði og traust frá undirbúningi til lokaúttektar. Við trúum því að rétt brunavörn sé ekki aðeins lagaleg skylda heldur raunveruleg ábyrgð gagnvart fólki, eignum og samfélaginu í heild.</p>
+<dl class="ledger"><div><dt>Okkar meginreglur</dt><dd>Við byggjum starfsemi okkar á trausti, fagmennsku og ábyrgð. Öll verkefni eru unnin af sérþjálfuðu starfsfólki með öryggi og gæði í fyrirrúmi.</dd></div><div><dt>Okkar gildi</dt><dd>Heiðarleiki, áreiðanleiki og samvinna eru hornsteinar vinnunnar okkar. Við leggjum áherslu á langtímasambönd og gagnsæ vinnubrögð við viðskiptavini og samstarfsaðila.</dd></div><div><dt>Okkar framtíðarsýn</dt><dd>Við stefnum að því að vera leiðandi í brunavörnum á Íslandi. Markmið okkar er að efla öryggi og fræðslu í byggingariðnaði með vottaðri fagmennsku og stöðugum umbótum.</dd></div></dl></div>
+</section>
+
+<section class="people wrap"><h2>Starfsfólk</h2><ul class="people-list">
+{% for p in site.data.company.people %}<li><h3>{{ p.name }}</h3><p>{{ p.role }}</p><p><a href="{{ p.phone_href }}">{{ p.phone }}</a><br><a href="mailto:{{ p.email }}">{{ p.email }}</a></p></li>{% endfor %}
+</ul></section>
+
+{% include contact-section.html %}
