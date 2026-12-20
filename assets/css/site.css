@@ -137,6 +137,19 @@ a{text-underline-offset:.18em}
 .ledger dt{font-variation-settings:"wdth" 72;font-weight:760;font-size:1.35rem;color:var(--ink);line-height:1.15}
 .ledger dd{margin:0}
 
+/* Projects */
+.projects{padding-bottom:clamp(64px,8vw,112px)}
+.projects-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+.projects-head h2,.projects-head p{margin:0}
+.project-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px)}
+.project-list img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:4px;margin-bottom:14px}
+.project-list h3{margin:0 0 .15em}
+.project-list p{margin:0;font-size:.95rem}
+/* Pillars inside Gæði og eftirfylgni */
+.pillars{margin-top:32px;display:grid;gap:22px}
+.pillars>div{border-top:1px solid var(--line);padding-top:18px}
+.pillars h3{font-size:1.3rem;margin-bottom:.35em}
+.pillars p{margin:0}
 /* Why */
 .why{border-top:1px solid var(--line);padding-block:clamp(56px,7vw,96px)}
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
@@ -189,6 +202,8 @@ a{text-underline-offset:.18em}
   .service:nth-of-type(even) img{order:0}
   .steps{grid-template-columns:1fr 1fr;gap:32px 0}
   .why-grid{grid-template-columns:1fr}
+  .projects-head{grid-template-columns:1fr;gap:12px}
+  .project-list{grid-template-columns:1fr 1fr}
   .ledger div{grid-template-columns:1fr;gap:6px}
   .split-rev figure{order:-1}
 }
