@@ -271,3 +271,4 @@ summary{font-weight:650;color:var(--ink);cursor:pointer}
 .band img{width:100%;height:clamp(220px,32vw,460px);object-fit:cover}
 @media (max-width:1080px){.ledger-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ledger-grid{grid-template-columns:1fr}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}

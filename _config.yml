@@ -9,7 +9,7 @@ baseurl: "/brunataekni"
 preview: true
 
 # Netfang/þjónusta fyrir snertiform (GitHub Pages getur ekki sent póst sjálft).
-form_endpoint: ""
+form_endpoint: "https://formsubmit.co/srp@brunataekni.is"
 
 logo: /assets/img/brunataekni-icon.svg
 social:
