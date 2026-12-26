@@ -372,7 +372,7 @@
       .ed-click{cursor:pointer;outline:1px dashed transparent;outline-offset:3px}
       .ed-click:hover{outline:2px dashed #2567B1}
       img.ed-click:hover{filter:brightness(.92)}
-      .ed-bar{position:absolute;right:16px;z-index:1000;display:none;gap:4px;align-items:center;background:#17212B;color:#fff;padding:5px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 13px/1 Archivo,system-ui,sans-serif}
+      .ed-bar{position:absolute;right:16px;z-index:1000;display:none;gap:4px;align-items:center;background:#17212B;color:#fff;padding:5px;border-radius:8px;box-shadow:0 6px 20px rgba(14,43,76,.3);font:600 13px/1 Archivo,system-ui,sans-serif}
       .ed-bar-label{padding:0 8px;opacity:.75;font-weight:500}
       .ed-bar button,.ed-menu button{font:inherit;color:#fff;background:#2b3846;border:0;border-radius:5px;padding:7px 10px;cursor:pointer}
       .ed-bar button:hover{background:#2567B1}

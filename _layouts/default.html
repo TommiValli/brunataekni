@@ -15,7 +15,16 @@
   <meta property="og:title" content="{{ t | escape }}">
   <meta property="og:description" content="{{ d | escape }}">
   <meta property="og:url" content="{{ canon }}">
-  <meta name="twitter:card" content="summary">
+  {% assign hero = page.hero | default: "/assets/img/stalvinna-1600.jpg" %}{% if hero contains '-1600.jpg' %}{% assign og = hero | replace: '-1600.jpg', '-og.jpg' %}{% else %}{% assign og = hero %}{% endif %}
+  <meta property="og:image" content="{{ site.url }}{{ og }}">
+  {% if og contains '-og.jpg' %}<meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">{% endif %}
+  <meta property="og:image:alt" content="{{ page.hero_alt | default: 'Brunatækni' | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ t | escape }}">
+  <meta name="twitter:description" content="{{ d | escape }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ og }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/brunataekni-icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

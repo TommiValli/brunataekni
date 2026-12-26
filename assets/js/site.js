@@ -17,3 +17,12 @@
     });
   });
 })();
+
+(function(){
+  document.querySelectorAll('main p, main li, main dd, main h2, main h3').forEach(function(el){
+    var n = el.firstChild; if (!n || n.nodeType !== 3) return;
+    var m = n.textContent.match(/^(\s*)([„“"‘'«])/); if (!m) return;
+    var s = document.createElement('span'); s.className = 'hang'; s.textContent = m[2];
+    n.textContent = n.textContent.slice(m[0].length); el.insertBefore(s, n);
+  });
+})();

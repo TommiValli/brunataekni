@@ -2,15 +2,17 @@
    Litir úr merki: rauður #BA2026, blár #2567B1 */
 :root{
   --red:#BA2026;
-  --red-dark:#961920;
+  --red-dark:#951A1E;
   --blue:#2567B1;
-  --navy:#0E2A4C;
-  --ink:#17212B;
+  --navy:#0E2B4C;
+  --ink:#17202B;
   --text:#3B4652;
   --steel:#EBEEF1;
-  --line:#CCD4DB;
+  --line:#CCD3DB;
   --white:#fff;
   --wrap:1240px;
+  --gap:clamp(20px,2.6vw,40px);
+  --shadow-navy:rgba(14,43,76,.22);
   --gut:clamp(20px,4vw,48px);
   --sans:"Archivo",system-ui,sans-serif;
 }
@@ -72,7 +74,7 @@ a{text-underline-offset:.18em}
 .nav-toggle{display:none}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:var(--navy);color:#fff;position:relative;min-height:min(82vh,760px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:var(--navy);color:#fff;position:relative;min-height:min(82vh,760px);min-height:min(82svh,760px)}
 .hero-text{padding:clamp(56px,8vw,120px) clamp(24px,5vw,72px) clamp(56px,7vw,96px) max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));display:flex;flex-direction:column;justify-content:center}
 .hero h1{color:#fff;max-width:11ch}
 .hero .lede{color:rgba(255,255,255,.82);font-size:1.15rem;max-width:46ch;margin-bottom:1.8em}
@@ -172,7 +174,7 @@ a{text-underline-offset:.18em}
 /* Responsive */
 @media (max-width:1080px){
   .nav-toggle{display:inline-flex;font:inherit;font-weight:600;padding:.55em 1em;border:2px solid var(--ink);background:#fff;border-radius:6px;color:var(--ink)}
-  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px var(--gut) 20px;gap:12px;max-height:calc(100vh - 76px);overflow:auto}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px var(--gut) 20px;gap:12px;max-height:calc(100vh - 76px);max-height:calc(100svh - 76px);overflow:auto}
   .nav-open .nav{display:flex}
   .nav>ul{flex-direction:column}
   .sub{position:static;visibility:visible;opacity:1;transform:none;border:0;box-shadow:none;padding:0 0 8px 12px;min-width:0}
@@ -202,7 +204,7 @@ a{text-underline-offset:.18em}
 }
 
 /* ---------- Subpages ---------- */
-.page-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:var(--navy);color:#fff;min-height:min(56vh,520px)}
+.page-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:var(--navy);color:#fff;min-height:min(56vh,520px);min-height:min(56svh,520px)}
 .page-hero-text{padding:clamp(48px,6vw,88px) clamp(24px,5vw,72px) clamp(48px,6vw,80px) max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));display:flex;flex-direction:column;justify-content:center}
 .page-hero h1{color:#fff;font-size:clamp(2.4rem,4.6vw,4.2rem);max-width:16ch;margin-bottom:.7em}
 .crumb{color:rgba(255,255,255,.75);text-decoration:none;font-weight:560;margin-bottom:1em;display:inline-block}
@@ -248,18 +250,6 @@ summary{font-weight:650;color:var(--ink);cursor:pointer}
 .fig{margin:28px 0 0;padding-top:16px;border-top:2px solid var(--red);max-width:22ch}
 .fig strong{display:block;font-variation-settings:"wdth" 72;font-weight:780;font-size:clamp(2.2rem,3.6vw,3.2rem);line-height:1;color:var(--blue);font-variant-numeric:tabular-nums;margin-bottom:.25em}
 .fig span{display:block;font-size:.95rem;color:var(--text)}
-.readmore{border:0;padding:0;margin-top:.4em}
-.readmore summary{list-style:none;display:inline-flex;align-items:center;gap:.5em;font-weight:650;color:var(--blue);cursor:pointer;padding:.3em 0;border-bottom:2px solid currentColor}
-.readmore summary::-webkit-details-marker{display:none}
-.readmore summary::after{content:"";width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease}
-.readmore[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
-.readmore summary:hover{color:var(--red)}
-.readmore .rm-close,.readmore[open] .rm-open{display:none}
-.readmore[open] .rm-close{display:inline}
-.readmore[open] summary{margin-bottom:1em}
-.readmore>*:not(summary){animation:rm-in .22s ease-out}
-@keyframes rm-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.readmore>*:not(summary){animation:none}}
 .grid-section{padding-block:clamp(48px,6vw,88px);border-bottom:1px solid var(--line)}
 .grid-section>h2{margin-bottom:28px}
 .grid-body>p{max-width:64ch}
@@ -275,3 +265,62 @@ summary{font-weight:650;color:var(--ink);cursor:pointer}
 .page-hero .lede{color:rgba(255,255,255,.82);font-size:1.1rem;max-width:52ch;margin:-.3em 0 1.6em}
 .admin-steps{padding-left:1.2em;display:grid;gap:.6em}
 .sec{display:contents}
+
+
+/* =========================================================
+   Grid system: every page uses three alignment lines only:
+   the content edge, one third and two thirds of the content width.
+   12 columns: label 1–4 | content 5–12, or wide 1–8 | side 9–12.
+   ========================================================= */
+.btn,.nav-cta,.related-list a{white-space:nowrap}
+.hang{margin-left:-.45em}
+@supports (hanging-punctuation:first){.hang{margin-left:0}p,li,dd,blockquote{hanging-punctuation:first allow-end}}
+
+/* small text floor: nothing under 15px */
+.step-no,.footer-base,.field label,.nav-toggle,.crumb,.fig span,.project-list p,.hint{font-size:max(15px,.95rem)}
+.footer-base{font-size:15px}
+
+@media (min-width:901px){
+  .prose,.split,.docs,.intro,.contact-grid,.projects,.people,.related,.linkrow,.footer-grid,.process>.wrap,.service,.service:nth-of-type(even){
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+  .prose-side,.docs-head,.contact-grid>:first-child,.projects-head,.people>h2,.related>h2,.linkrow>h2,.footer-about,.process>.wrap>h2{grid-column:1/5}
+  .prose-body,.docs>.ledger,.contact-grid>.form-card,.project-list,.people-list,.related-list,.linkrow>p,.linkrow>.more,.process .steps{grid-column:5/13}
+  .linkrow>.more{justify-self:start;margin-top:12px}
+  /* image + text */
+  .split>figure{grid-column:1/5;grid-row:1}
+  .split>div{grid-column:5/13;grid-row:1}
+  .split-rev>div{grid-column:1/9}
+  .split-rev>figure{grid-column:9/13}
+  .service>img{grid-column:1/5;grid-row:1}
+  .service>div{grid-column:5/13;grid-row:1}
+  .service:nth-of-type(even)>div{grid-column:1/9}
+  .service:nth-of-type(even)>img{grid-column:9/13;order:0}
+  /* intro: text wide, form on the right third */
+  .intro{align-items:start}
+  .intro>.intro-text{grid-column:1/9}
+  .intro>.form-card{grid-column:9/13}
+  .intro .form{grid-template-columns:1fr}
+  /* lists in columns share the same gap, so their lines fall on the thirds */
+  .ledger-grid{gap:0 var(--gap)}
+  .project-list,.people-list,.process .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--gap)}
+  .process .steps{margin-top:0}
+  .projects-head{border:0;margin:0;padding:0}
+  .projects{align-items:start}
+  .footer-grid>div:not(.footer-about){grid-column:span 4}
+  .footer-grid{row-gap:32px}
+  .footer-grid>div:nth-child(n+2){grid-column-start:auto}
+  .footer-grid>div:nth-child(2),.footer-grid>div:nth-child(4){grid-column:5/9}
+  .footer-grid>div:nth-child(3),.footer-grid>div:nth-child(5){grid-column:9/13}
+  .people>h2,.related>h2{margin:0}
+  /* hero: photo starts on the two-thirds line */
+  .hero,.page-hero{display:block;position:relative}
+  .hero-text,.page-hero-text{
+    --cl:max(var(--gut),calc((100% - var(--wrap))/2 + var(--gut)));
+    --cw:calc(min(100%,var(--wrap)) - 2*var(--gut));
+    padding-left:var(--cl);padding-right:calc(100% - (var(--cl) + var(--cw)*2/3 + var(--gap)/3) + var(--gap))}
+  .hero-photo{position:absolute;top:0;bottom:0;right:0;left:calc(max(var(--gut),calc((100% - var(--wrap))/2 + var(--gut))) + (min(100%,var(--wrap)) - 2*var(--gut))*2/3 + var(--gap)/3)}
+  .hero .hero-text,.page-hero .page-hero-text{min-height:inherit}
+}
+/* definition lists read top-down: no extra column line inside them */
+.ledger div,.prose.has-ledger .ledger div{display:block}
+.ledger dt{margin-bottom:.35em}
